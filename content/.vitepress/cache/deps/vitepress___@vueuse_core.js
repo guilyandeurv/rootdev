@@ -281,8 +281,8 @@ import {
   watchTriggerable,
   watchWithFilter,
   whenever
-} from "./chunk-KDEXFSZZ.js";
-import "./chunk-JZJTDLWP.js";
+} from "./chunk-MHQQ3MVX.js";
+import "./chunk-3OZN2GS3.js";
 import "./chunk-PZ5AY32C.js";
 export {
   DefaultMagicKeysAliasMap,
@@ -581,4 +581,3 @@ export {
   watchWithFilter,
   whenever
 };
-//# sourceMappingURL=vitepress___@vueuse_core.js.map

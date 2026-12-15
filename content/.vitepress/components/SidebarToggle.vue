@@ -115,7 +115,10 @@ onUnmounted(() => {
     :title="isCollapsed ? 'Afficher la barre latérale' : 'Centrer le contenu'"
     @click="toggle"
   >
-    <RdIcon :name="isCollapsed ? 'panel-left-open' : 'panel-left-close'" />
+    <!-- Deux noms littéraux plutôt qu'un `:name` calculé : `npm run icons:sync`
+         ne repère que `name="…"` et retirerait sinon ces icônes du registre. -->
+    <RdIcon v-if="isCollapsed" name="panel-left-open" />
+    <RdIcon v-else name="panel-left-close" />
   </button>
 </template>
 

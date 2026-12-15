@@ -1,64 +1,64 @@
 {
-  "hash": "cf47850c",
-  "configHash": "0bb6d1b1",
-  "lockfileHash": "808efd97",
-  "browserHash": "69f7208b",
+  "hash": "3ce3ef4c",
+  "configHash": "451a3ecd",
+  "lockfileHash": "85a34bd7",
+  "browserHash": "1dc5ea6d",
   "optimized": {
     "vue": {
       "src": "../../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "9009dcd5",
+      "fileHash": "352741ec",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "854e00fc",
+      "fileHash": "a3574137",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "ee47349e",
+      "fileHash": "7a9a9921",
       "needsInterop": false
     },
     "vitepress > @vueuse/integrations/useFocusTrap": {
       "src": "../../../../node_modules/@vueuse/integrations/useFocusTrap.mjs",
       "file": "vitepress___@vueuse_integrations_useFocusTrap.js",
-      "fileHash": "8304010f",
+      "fileHash": "05e64d46",
       "needsInterop": false
     },
     "vitepress > mark.js/src/vanilla.js": {
       "src": "../../../../node_modules/mark.js/src/vanilla.js",
       "file": "vitepress___mark__js_src_vanilla__js.js",
-      "fileHash": "eef64aa6",
+      "fileHash": "37608ae1",
       "needsInterop": false
     },
     "vitepress > minisearch": {
       "src": "../../../../node_modules/minisearch/dist/es/index.js",
       "file": "vitepress___minisearch.js",
-      "fileHash": "98b18643",
+      "fileHash": "f921972f",
       "needsInterop": false
     },
     "@nolebase/vitepress-plugin-highlight-targeted-heading/client": {
       "src": "../../../../node_modules/@nolebase/vitepress-plugin-highlight-targeted-heading/dist/client/index.mjs",
       "file": "@nolebase_vitepress-plugin-highlight-targeted-heading_client.js",
-      "fileHash": "45837618",
+      "fileHash": "884d3007",
       "needsInterop": false
     },
     "lucide-vue-next": {
       "src": "../../../../node_modules/lucide-vue-next/dist/esm/lucide-vue-next.js",
       "file": "lucide-vue-next.js",
-      "fileHash": "83f9fb6d",
+      "fileHash": "01dc4383",
       "needsInterop": false
     }
   },
   "chunks": {
-    "chunk-KDEXFSZZ": {
-      "file": "chunk-KDEXFSZZ.js"
+    "chunk-MHQQ3MVX": {
+      "file": "chunk-MHQQ3MVX.js"
     },
-    "chunk-JZJTDLWP": {
-      "file": "chunk-JZJTDLWP.js"
+    "chunk-3OZN2GS3": {
+      "file": "chunk-3OZN2GS3.js"
     },
     "chunk-PZ5AY32C": {
       "file": "chunk-PZ5AY32C.js"

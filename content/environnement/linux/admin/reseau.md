@@ -1,6 +1,6 @@
 ---
 sidebar: auto
-date: 2026-01-25
+date: 2026-12-15
 ---
 
 # <RdIcon name="antenna" /> Maitriser le réseau & les firewalls
@@ -348,6 +348,79 @@ sudo nft add rule ip filter input tcp dport 22 accept
 sudo nft list ruleset
 ```
 
+## <RdIcon name="flask-conical" /> Mise en pratique : configurer un pare-feu avec `iptables`
+
+**Objectif** : n'autoriser que SSH (port 22) et HTTP (port 80) sur un serveur, puis vérifier que tout le reste est bloqué.
+
+> ⛔ **Attention** : sur une machine distante, passer la politique par défaut à `DROP` **avant** d'avoir autorisé SSH coupe immédiatement la connexion. On ajoute toujours les règles d'autorisation **d'abord**, puis on change la politique par défaut.
+
+### 1️⃣ Examiner les règles actuelles
+
+```bash
+sudo iptables -L -v
+```
+
+### 2️⃣ Autoriser le trafic essentiel
+
+```bash
+# Trafic local (interface de bouclage)
+sudo iptables -A INPUT -i lo -j ACCEPT
+
+# Réponses aux connexions déjà établies (sinon, plus rien ne revient : DNS, mises à jour…)
+sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# SSH et HTTP
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+```
+
+### 3️⃣ Bloquer tout le reste par défaut
+
+```bash
+sudo iptables -P INPUT DROP
+sudo iptables -P FORWARD DROP
+```
+
+Puis vérifier la configuration :
+
+```bash
+sudo iptables -L -v --line-numbers
+```
+
+### 4️⃣ Tester
+
+- **HTTP** : démarrer un serveur web de test sur le port 80, puis l'interroger depuis une autre machine :
+
+    ```bash
+    sudo python3 -m http.server 80
+    curl http://<ip-du-serveur>
+    ```
+
+    Une réponse confirme que le port 80 est ouvert.
+
+- **SSH** : la connexion doit réussir :
+
+    ```bash
+    ssh utilisateur@<ip-du-serveur>
+    ```
+
+- **Blocage** : un service non autorisé, par exemple Telnet (port 23), ne doit pas répondre :
+
+    ```bash
+    telnet <ip-du-serveur> 23
+    nc -zv -w 3 <ip-du-serveur> 23
+    ```
+
+    La connexion doit **expirer** sans réponse : c'est le comportement de la cible `DROP`.
+
+> 💡 Les règles `iptables` sont perdues au redémarrage. Pour les conserver : `sudo apt install iptables-persistent`, puis `sudo netfilter-persistent save`.
+
+## <RdIcon name="wrench" /> Outils avancés
+
+- **`tcpdump`** : capturer le trafic d'un port précis — `sudo tcpdump -i eth0 port 80`
+- **`nmap`** : scanner les ports ouverts et identifier les services — `nmap -sV 192.168.1.10`
+- **`netcat`** (`nc`) : tester une connexion ou ouvrir un port d'écoute — `nc -l 1234`
+
 ## <RdIcon name="thumbs-up" /> Bonnes pratiques en sécurité réseau
 
 - **Bloquer les ports inutilisés** : Réduire la surface d’attaque en autorisant uniquement les ports nécessaires.
@@ -359,3 +432,10 @@ sudo nft list ruleset
     sudo iptables -A INPUT -j LOG --log-prefix "Firewall: "
     ```
     
+
+## <RdIcon name="clipboard-check" /> À retenir
+
+- **Commandes clés** : `ip link show`, `ip addr show`, `ip route show`, `ping`, `tcpdump`, `journalctl`, `iptables`, `nft`.
+- **Concepts** : interfaces physiques et virtuelles, adresses IPv4/IPv6, passerelle, configuration temporaire (`ip`) ou permanente (Netplan), pare-feu (tables, chaînes, règles).
+- **Pratique** : configurer une IP statique, tester la connectivité, diagnostiquer avec `ip route` et `tcpdump`, filtrer avec un pare-feu.
+- **Sécurité** : tout bloquer par défaut, n'ouvrir que les ports nécessaires (en autorisant SSH **avant** de bloquer), journaliser les activités suspectes.

@@ -11,40 +11,46 @@
     background-color 0.5s;
   position: relative;
 
+  /* Icône Lucide dessinée en `mask`, comme `.rd-i` (cf. `icons/build.mjs`) :
+     elle prend la couleur du texte du bloc. Les SVG sont recopiés ici car le
+     pseudo-élément ne peut pas porter de classe `rd-i-<nom>`. */
   &:before {
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    font-size: 1rem;
+    content: '';
     position: absolute;
+    top: calc(1.25rem + 4px);
     left: 1rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    -webkit-mask: var(--rd-block-icon) no-repeat center / 100% 100%;
+    mask: var(--rd-block-icon) no-repeat center / 100% 100%;
     color: var(--vp-c-text-1);
   }
 
+  /* Lucide `circle-alert` */
   &.info,
   &.note,
   &.tip,
   &.important {
-    &:before {
-      content: '\f06a';
-    }
+    --rd-block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4m0 4h.01'/%3E%3C/g%3E%3C/svg%3E");
   }
 
+  /* Lucide `triangle-alert` */
   &.warning,
   &.caution,
   &.danger {
-    &:before {
-      content: '\f071';
-    }
+    --rd-block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' d='m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01'/%3E%3C/svg%3E");
   }
 
+  /* Lucide `circle-help` */
   &.details {
+    --rd-block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01'/%3E%3C/g%3E%3C/svg%3E");
     border: 1px solid rgba(144, 164, 183, 1);
     p {
       color: var(--vp-c-text-2);
     }
     .custom-block-title,
     &:before {
-      content: '\f059';
       color: var(--vp-c-text-1);
     }
   }

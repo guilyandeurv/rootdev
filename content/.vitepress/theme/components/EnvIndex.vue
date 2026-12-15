@@ -56,8 +56,21 @@ const envModules = ref([
     title: "Réseau & Infrastructure",
     description: "Les couches basses et l'abstraction matérielle.",
     topics: [
-      { title: "Cisco (IOS)", link: "/environnement/cisco", intro: "Configuration de routeurs et switchs." },
+      { title: "Cisco (IOS)", link: "/environnement/cisco/intro", intro: "Configuration de routeurs et switchs." },
+      { title: "Juniper (Junos)", link: "/environnement/juniper/intro", intro: "Commutateurs EX, pare-feu SRX : commit et rollback." },
       { title: "Virtualisation", link: "/environnement/virtualisation", intro: "Hyperviseurs (Type 1/2), VM et Conteneurs." }
+    ]
+  },
+  {
+    icon: "cloud",
+    title: "Infrastructures Cloud",
+    description: "Les modèles du cloud, les grands fournisseurs et la sécurité.",
+    topics: [
+      { title: "Introduction au Cloud", link: "/environnement/cloud/bases/intro", intro: "Définition du NIST, IaaS, PaaS, SaaS et modèles de déploiement." },
+      { title: "Le data center", link: "/environnement/cloud/bases/datacenter", intro: "Énergie, refroidissement, niveaux Tier." },
+      { title: "AWS, Azure, GCP", link: "/environnement/cloud/bases/aws-calcul", intro: "Régions, calcul, stockage et sécurité des trois leaders." },
+      { title: "OpenStack & OVHcloud", link: "/environnement/cloud/bases/openstack", intro: "Le cloud open source et l'alternative européenne." },
+      { title: "Sécurité du cloud", link: "/environnement/cloud/securite/intro", intro: "Responsabilité partagée, chiffrement, SecNumCloud, contrat." }
     ]
   }
 ])
