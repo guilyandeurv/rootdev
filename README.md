@@ -4,9 +4,9 @@ Ressources personnelles concernant la cybersécurité, le développement et le r
 
 <hr>
 
-## [RootDev.fr](https://www.rootdev.fr)
+## [RootDev.fr](https://rootdev.fr)
 
-Se met à jour automatiquement à chaque commit sur la branche `main` via [Kinsta.com](kinsta.com)
+Se met à jour automatiquement à chaque commit sur la branche `main` via [Kinsta.com](https://kinsta.com)
 
 Propulsé par [VitePress](https://github.com/vuejs/vitepress).
 

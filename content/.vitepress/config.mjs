@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { buildIconCss } from './icons/build.mjs'
 import { ic } from './icons/label.mjs'
+import { sitemap, transformHead, transformPageData } from './seo.mjs'
 
 /* La feuille d'icônes est reconstruite avant le démarrage de Vite : toute
    icône ajoutée au registre est immédiatement disponible. */
@@ -39,6 +40,10 @@ export default defineConfig({
   lang : 'fr-FR',
   title: "RootDev",
   description: "Ressources personnelles concernant la cybersécurité, le développement et le réseau.",
+  // Référencement : voir `seo.mjs`.
+  sitemap,
+  transformHead,
+  transformPageData,
   themeConfig: {
     // Chemin absolu obligatoire : VitePress laisse passer tel quel tout chemin
     // ne commençant pas par « / » (cf. `withBase`), et le navigateur le résout
