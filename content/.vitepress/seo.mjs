@@ -119,7 +119,6 @@ export function transformHead({ page, pageData, title, description }) {
       url,
       description,
       inLanguage: 'fr',
-      author: { '@type': 'Person', name: 'Guilyan d’Eurveilher', url: 'https://github.com/guilyandeurv' },
     }
     head.push(['script', { type: 'application/ld+json' }, JSON.stringify(site)])
   }
